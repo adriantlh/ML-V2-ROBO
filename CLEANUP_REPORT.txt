@@ -1,0 +1,128 @@
+═══════════════════════════════════════════════════════════
+CLEANUP REPORT - ML V2 Robo Project
+═══════════════════════════════════════════════════════════
+
+BEFORE:  1.3 GB
+AFTER:   597 MB
+SAVED:   ~703 MB (54% reduction)
+
+═══════════════════════════════════════════════════════════
+REMOVED FILES AND DIRECTORIES:
+═══════════════════════════════════════════════════════════
+
+Root Directory Scripts:
+  ✓ add_nms_to_onnx.py
+  ✓ convert_legacy_onnx.py
+  ✓ convert_to_onnx.py
+  ✓ convert_to_onnx_simple.py
+  ✓ create_selfcontained_onnx.py
+  ✓ export_embedded_nms.py
+  ✓ export_onnx_embedded_nms.py
+  ✓ export_onnx_with_nms.py
+  ✓ export_onnx_with_proper_nms.py
+  ✓ minimal_onnx_test.py
+  ✓ test_onnx_inference.py
+  ✓ crack_inference.py
+  ✓ onnx_crack_detector.py
+  ✓ test_model_inference.sh
+  ✓ check_training_progress.sh
+  ✓ train_crack_detection.sh
+  ✓ train_ultralytics_crack_detection.py
+  ✓ ultralytics_crack_detection.yaml
+
+Old ONNX Models:
+  ✓ crack_detection_embedded_nms.onnx
+  ✓ crack_detection_embedded_nms.onnx.data
+  ✓ crack_detection_final.onnx
+  ✓ crack_detection_final.onnx.data
+  ✓ crack_detection_selfcontained.onnx
+
+Documentation/Logs:
+  ✓ MIT_YOLO_MIGRATION_GUIDE.md
+  ✓ ONNX_FILES_EXPLAINED.md
+  ✓ POST_TRAINING_GUIDE.md
+  ✓ QUICK_REFERENCE.md
+  ✓ README_MIT_YOLO.md
+  ✓ TRAINING_COMPLETE_SUMMARY.txt
+  ✓ TRAINING_RESULTS.md
+  ✓ export_embedded_nms.log
+  ✓ export_nms_log.txt
+
+Notebooks:
+  ✓ ML-Concrete.ipynb
+
+Old Pretrained Models:
+  ✓ yolo11n.pt (5.3 MB)
+  ✓ yolov8s.pt (22 MB)
+  ✓ yolov9m.pt (40 MB)
+
+Large Directories Removed:
+  ✓ MIT-YOLO/                            (297 MB)
+  ✓ runs/                                (163 MB)
+  ✓ ultralytics_runs/                    ( 88 MB)
+  ✓ onnx_standalone/                     ( 41 MB)
+  ✓ test_selfcontained/                  ( 41 MB)
+  ✓ inference_results_20251024_230317/   ( 20 KB)
+  ✓ docker/                              ( 36 KB)
+  ✓ .ipynb_checkpoints/                  (  8 KB)
+
+═══════════════════════════════════════════════════════════
+REMAINING ESSENTIAL FILES:
+═══════════════════════════════════════════════════════════
+
+MIT-YOLO-CLEAN/                     - Clean training framework
+├── training/
+│   ├── train_yolov9.py            - Main training script
+│   ├── export_onnx_nms.py         - ONNX export with NMS
+│   ├── inference_onnx.py          - ONNX inference
+│   ├── requirements.txt           - Training dependencies
+│   └── requirements_export.txt    - Export dependencies
+├── yolo/                           - Core YOLO implementation
+│   ├── config/                    - Configuration files
+│   │   ├── dataset/crack-detection.yaml
+│   │   ├── model/                 - Model configs (v9-s, v9-c, v9-m)
+│   │   └── task/                  - Training/inference configs
+│   ├── model/                     - Model architecture
+│   ├── tools/                     - Data loading & augmentation
+│   └── utils/                     - Utilities
+├── models/                        - Trained models
+│   ├── crack_detector_640x640_nms.onnx  (Final model - 28MB)
+│   ├── crack_detector_final.ckpt        (Checkpoint - 114MB)
+│   └── yolov9-s-pretrained.pt           (Pretrained weights)
+└── docs/                          - Documentation
+
+crack-detection-dataset/           - Dataset wrapper (3.3 MB)
+├── images/                        - Symlinks to wall-crack--1
+└── labels/                        - Symlinks to wall-crack--1
+    train.pache, val.pache         - Cache files
+
+wall-crack--1/                     - Raw dataset (371 MB)
+├── train/                         - Training images & labels
+├── valid/                         - Validation images & labels
+└── test/                          - Test images & labels
+
+═══════════════════════════════════════════════════════════
+TRAINING WORKFLOW:
+═══════════════════════════════════════════════════════════
+
+1. Install dependencies:
+   cd MIT-YOLO-CLEAN/training
+   pip install -r requirements.txt
+
+2. Train model:
+   python train_yolov9.py dataset=crack-detection
+
+3. Export to ONNX:
+   python export_onnx_nms.py \
+       --weights runs/train/[exp]/best.pt \
+       --output crack_detector_640x640_nms.onnx \
+       --img-height 640 --img-width 640
+
+4. Run inference:
+   python inference_onnx.py \
+       --model models/crack_detector_640x640_nms.onnx \
+       --source /path/to/images
+
+═══════════════════════════════════════════════════════════
+✅ CLEANUP COMPLETE - PROJECT READY FOR TRAINING
+═══════════════════════════════════════════════════════════

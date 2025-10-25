@@ -1,0 +1,8 @@
+297M	MIT-YOLO
+163M	runs
+88M	ultralytics_runs
+20K	inference_results_20251024_230317
+41M	onnx_standalone
+41M	test_selfcontained
+36K	docker
+8.0K	.ipynb_checkpoints

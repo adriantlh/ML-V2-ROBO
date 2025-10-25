@@ -1,0 +1,7 @@
+path: /home/adrian/Projects/ML V2 robo/crack-detection-dataset
+train: train
+validation: val
+test: test
+
+class_num: 1
+class_list: ['crack']

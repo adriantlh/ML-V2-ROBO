@@ -1,0 +1,73 @@
+CLEANUP INVENTORY - Files to be Removed
+Generated: $(date)
+=========================================
+
+ROOT DIRECTORY FILES:
+---------------------
+Old Conversion Scripts:
+- add_nms_to_onnx.py
+- convert_legacy_onnx.py
+- convert_to_onnx.py
+- convert_to_onnx_simple.py
+- create_selfcontained_onnx.py
+- export_embedded_nms.py
+- export_onnx_with_nms.py
+- export_onnx_with_proper_nms.py
+- minimal_onnx_test.py
+- test_onnx_inference.py
+
+Old ONNX Models:
+- crack_detection_embedded_nms.onnx
+- crack_detection_embedded_nms.onnx.data
+- crack_detection_final.onnx
+- crack_detection_final.onnx.data
+- crack_detection_selfcontained.onnx
+
+Old Inference/Test Scripts:
+- crack_inference.py
+- onnx_crack_detector.py
+- test_model_inference.sh
+- check_training_progress.sh
+
+Old Training Scripts:
+- train_crack_detection.sh
+- train_ultralytics_crack_detection.py
+- ultralytics_crack_detection.yaml
+
+Documentation/Logs:
+- MIT_YOLO_MIGRATION_GUIDE.md
+- ONNX_FILES_EXPLAINED.md
+- POST_TRAINING_GUIDE.md
+- QUICK_REFERENCE.md
+- README_MIT_YOLO.md
+- TRAINING_COMPLETE_SUMMARY.txt
+- TRAINING_RESULTS.md
+- export_embedded_nms.log
+- export_nms_log.txt
+
+Notebooks:
+- ML-Concrete.ipynb
+
+Old Pretrained Models:
+- yolo11n.pt
+- yolov8s.pt
+- yolov9m.pt
+
+DIRECTORIES TO REMOVE:
+----------------------
+- MIT-YOLO/
+- runs/
+- ultralytics_runs/
+- inference_results_20251024_230317/
+- onnx_standalone/
+- test_selfcontained/
+- docker/
+- .ipynb_checkpoints/
+
+FILES TO KEEP:
+--------------
+- MIT-YOLO-CLEAN/ (entire directory)
+- crack-detection-dataset/ (symlinks and cache)
+- wall-crack--1/ (actual dataset - 371MB)
+- .claude/ (configuration)
+
